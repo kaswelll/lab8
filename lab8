@@ -1,0 +1,18 @@
+import re
+def p(pas):
+    if len(pas)<8:
+        return False
+    if not re.search(r'[A-Z]', pas):
+        return False
+    if not re.search (r'[a-z]', pas):
+        return False
+    if not re.search (r'[0-9]', pas):
+        return False
+    if not re.match (r'^[A-Za-z0-9_]+$', pas):
+        return False
+    return True
+pas=input("введите пароль: ")
+if p(pas):
+    print ('пароль надежный')
+else:
+    print('пароль ненадежный')
